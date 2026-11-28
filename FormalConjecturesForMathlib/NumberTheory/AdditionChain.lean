@@ -16,6 +16,8 @@ limitations under the License.
 module
 
 public import Mathlib.Data.List.Sort
+public import Mathlib.Data.Nat.BitIndices
+public import Mathlib.Data.Nat.Log
 public import Mathlib.Order.Lattice.Nat
 
 @[expose] public section
@@ -32,6 +34,9 @@ length over all chains ending at $n$.
 (`additionChainLength_le`) but nothing bounds it below until the search is confined. The
 confinement here is that an addition step at most doubles, so `r` steps cannot reach past
 `2 ^ r` (`getLast_le_two_pow`), giving `lt_additionChainLength_of_two_pow_lt`.
+
+For positive $n$, the binary method constructs a chain of length $\lfloor\log_2 n\rfloor+w-1$,
+where $w$ is the number of ones in the binary expansion of $n$.
 -/
 
 /-- An *addition chain* is a strictly increasing sequence
@@ -169,3 +174,74 @@ theorem lt_additionChainLength_of_two_pow_lt {n r : ℕ} (hne : (additionChainSt
   have h1 := le_two_pow_additionChainLength hne
   have h2 : (2 : ℕ) ^ additionChainLength n ≤ 2 ^ r := Nat.pow_le_pow_right (by omega) hcon
   omega
+
+/-- Append the sum of the last entry and an entry already in the chain. -/
+theorem IsAdditionChain.append_add {c : List ℕ} {x y : ℕ} (hc : IsAdditionChain c)
+    (hl : c.getLast? = some x) (hy : y ∈ c) : IsAdditionChain (c ++ [x + y]) := by
+  have hx := List.mem_of_getLast? hl
+  have hne : c ≠ [] := by rintro rfl; simp at hx
+  have heq : c.getLast hne = x := by simpa [List.getLast?_eq_some_getLast hne] using hl
+  have hlt (v : ℕ) (hv : v ∈ c) : v < x + y := by
+    have hle := (hc.2.1.imp le_of_lt).rel_getLast hv
+    rw [heq] at hle
+    have := hc.one_le_of_mem hy
+    omega
+  refine ⟨(List.head?_append_of_ne_nil c hne).trans hc.1,
+    List.pairwise_append.mpr ⟨hc.2.1, by simp, by simpa using hlt⟩, ?_⟩
+  intro z hz hz1
+  rcases List.mem_append.mp hz with hz | hz
+  · obtain ⟨a, ha, b, hb, hab⟩ := hc.2.2 z hz hz1
+    exact ⟨a, List.mem_append_left _ ha, b, List.mem_append_left _ hb, hab⟩
+  · exact ⟨x, List.mem_append_left _ hx, y, List.mem_append_left _ hy, List.mem_singleton.mp hz⟩
+
+/-- One doubling step extends any chain ending at $n$ to a chain ending at $2n$. -/
+theorem additionChainSteps_double {n r : ℕ} (hr : r ∈ additionChainSteps n) :
+    r + 1 ∈ additionChainSteps (2 * n) := by
+  obtain ⟨c, hc, hl, hlen⟩ := hr
+  exact ⟨c ++ [n + n], hc.append_add hl (List.mem_of_getLast? hl),
+    by simp [two_mul], by simp [hlen]⟩
+
+/-- Adding the first entry to the last extends any chain by a step of size one. -/
+theorem additionChainSteps_succ {n r : ℕ} (hr : r ∈ additionChainSteps n) :
+    r + 1 ∈ additionChainSteps (n + 1) := by
+  obtain ⟨c, hc, hl, hlen⟩ := hr
+  exact ⟨c ++ [n + 1], hc.append_add hl (List.mem_of_head? hc.1), by simp, by simp [hlen]⟩
+
+/-- The binary method constructs a chain using one doubling per binary digit after the first,
+and one further addition for each such digit that is one. -/
+theorem binary_method_mem_additionChainSteps {n : ℕ} (hn : 0 < n) :
+    Nat.log 2 n + n.bitIndices.length - 1 ∈ additionChainSteps n := by
+  suffices ∃ r ∈ additionChainSteps n, r + 1 = Nat.log 2 n + n.bitIndices.length by
+    obtain ⟨r, hr, heq⟩ := this
+    simpa only [← heq, Nat.add_sub_cancel] using hr
+  induction n using Nat.binaryRec with
+  | zero => omega
+  | bit b n ih =>
+    rcases eq_or_ne n 0 with rfl | hn0
+    · cases b
+      · simp [Nat.bit] at hn
+      · exact ⟨0, ⟨[1], by decide, rfl, rfl⟩, by decide⟩
+    obtain ⟨r, hr, heq⟩ := ih (Nat.pos_of_ne_zero hn0)
+    have hlog := Nat.log_two_bit (b := b) hn0
+    cases b
+    · refine ⟨r + 1, additionChainSteps_double hr, ?_⟩
+      rw [hlog, Nat.bitIndices_bit_false, List.length_map]
+      omega
+    · refine ⟨r + 1 + 1, additionChainSteps_succ (additionChainSteps_double hr), ?_⟩
+      rw [hlog, Nat.bitIndices_bit_true, List.length_cons, List.length_map]
+      omega
+
+/-- Every positive integer is the endpoint of an addition chain. -/
+theorem additionChainSteps_nonempty_of_pos {n : ℕ} (hn : 0 < n) :
+    (additionChainSteps n).Nonempty := ⟨_, binary_method_mem_additionChainSteps hn⟩
+
+/-- The binary-method upper bound on optimal chain length. -/
+theorem additionChainLength_le_binary {n : ℕ} (hn : 0 < n) :
+    additionChainLength n ≤ Nat.log 2 n + n.bitIndices.length - 1 :=
+  Nat.sInf_le (binary_method_mem_additionChainSteps hn)
+
+/-- At least $\lceil\log_2 n\rceil$ additions are needed to reach a positive integer $n$. -/
+theorem clog_le_additionChainLength {n : ℕ} (hn : 0 < n) :
+    Nat.clog 2 n ≤ additionChainLength n :=
+  (Nat.clog_le_iff_le_pow (by decide)).mpr
+    (le_two_pow_additionChainLength (additionChainSteps_nonempty_of_pos hn))
