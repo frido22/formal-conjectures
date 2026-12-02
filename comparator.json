@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.two_spectral_values",
+    "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.concentric_circles",
+    "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.perpendicular_lines"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

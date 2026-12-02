@@ -1,0 +1,78 @@
+version: "v0.4"
+project:
+  name: Spectral conditions for finite matrix amplification
+  description: >-
+    Finite block repetition preserves the operator-norm distance between the unitary
+    orbits of two complex normal matrices when either spectrum has at most two
+    distinct values, when the spectra lie on concentric circles, or when they lie
+    on perpendicular lines. All three statements allow arbitrary multiplicities.
+  authors: [Fridolin Haugg]
+  responsible_maintainers: [Fridolin Haugg]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.FA]
+  msc2020: [15A60, 15A18]
+sources:
+  - title: On Specht's theorem in UHF C*-algebras
+    authors: [Laurent W. Marcoux, Yuanhang Zhang]
+    id: https://doi.org/10.1016/j.jfa.2020.108778
+    type: paper
+    location: Question 5.4
+    relationship: background
+  - title: SP-09 spectral matching and its amplification corollary
+    authors: [Sidney Holden]
+    id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/ecc57b82bbcb33aa37dd403530669f74bdf2ec30/references/holden-spectral-2026-09-12/SP-09/proof.md
+    type: other
+    location: Corollary 2
+    relationship: formalizes
+    note: Either matrix may have at most two distinct eigenvalues.
+  - title: Short normal paths and spectral variation
+    authors: [Rajendra Bhatia, John A. R. Holbrook]
+    id: https://doi.org/10.1090/S0002-9939-1985-0787876-5
+    type: paper
+    location: Theorem 3.2
+    relationship: adapts
+    note: The circle matching inequality implies the stated amplification equality.
+  - title: Distance between normal operators
+    authors: [V. S. Sunder]
+    id: https://doi.org/10.1090/S0002-9939-1982-0643734-5
+    type: paper
+    location: Theorem 2
+    relationship: adapts
+    note: After translation and rotation the two lines give the Hermitian and skew-Hermitian matching problem.
+related_formalizations:
+  - id: https://github.com/frido22/formal-conjectures/tree/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5
+    relationship: adapts
+    note: This package ports the required proofs to Lean 4.35.
+status:
+  scope: The three stated spectral cases in arbitrary positive finite dimension and copy count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: UnitaryOrbitAmplification.unitary_orbit_amplification.variants.two_spectral_values
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: UnitaryOrbitAmplification.unitary_orbit_amplification.variants.concentric_circles
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: UnitaryOrbitAmplification.unitary_orbit_amplification.variants.perpendicular_lines
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    The circle and line equalities are amplification corollaries of the cited
+    spectral matching inequalities. The project proves them directly.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Developed, extracted, and ported the Lean proofs under the maintainer's direction.
+review:
+  status: self-assessed
+  notes: The proof development has been checked with the Lean compiler and kernel.
