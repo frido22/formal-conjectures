@@ -1,0 +1,58 @@
+version: "v0.4"
+project:
+  name: Finite amplification of normal matrices of order four
+  description: >-
+    For two complex normal matrices of order four, repeating each matrix in k diagonal
+    blocks can reduce the operator-norm distance between their unitary orbits by a factor
+    of at most the square root of two. The bound holds for every positive integer k
+    and allows repeated eigenvalues.
+  authors: [Fridolin Haugg]
+  responsible_maintainers: [Fridolin Haugg]
+  license: Apache-2.0
+classification:
+  arxiv: [math.FA]
+  msc2020: [15A60, 15A18]
+sources:
+  - title: The order-four amplification bound
+    id: https://github.com/frido22/formal-conjectures/blob/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5/AmplificationProof.lean#L77-L83
+    type: other
+    relationship: adapts
+    note: The earlier public Lean presentation states and proves this exact inequality.
+  - title: On Specht's theorem in UHF C*-algebras
+    authors: [Laurent W. Marcoux, Yuanhang Zhang]
+    id: https://doi.org/10.1016/j.jfa.2020.108778
+    type: paper
+    location: Question 5.4
+    relationship: background
+    note: Source of the finite-amplification equality question.
+  - title: A Truncated Singular-Value Bound for Spectral Variation of Normal Matrices
+    authors: [Qiyue Tang]
+    id: https://arxiv.org/abs/2609.09177
+    type: paper
+    location: Theorem 1.1 and Section 2
+    relationship: other
+    note: The README adapts the Hall-rectangle argument to repeated eigenvalues. The Lean proof uses a two-row factorization.
+related_formalizations:
+  - id: https://github.com/frido22/formal-conjectures/tree/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5
+    relationship: adapts
+    note: This package ports the lemmas used by the order-four proof to Lean 4.35 and specializes its estimate.
+status:
+  scope: The one-copy distance is at most sqrt(2) times the k-copy distance for every positive k in order four.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: UnitaryOrbitAmplification.unitary_orbit_amplification.variants.order_four_bound
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+fidelity:
+  divergences: The constant's optimality and exact invariance under finite amplification remain open in this work.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Codex developed the proof, isolated its dependencies, ported it to Lean 4.35, and prepared the submission under the maintainer's direction.
+review:
+  status: self-assessed
+  notes: The author-directed project checked the Lean declaration and its axioms. There has been no independent human review of this proof.
