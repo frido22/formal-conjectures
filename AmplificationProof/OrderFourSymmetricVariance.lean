@@ -223,10 +223,11 @@ theorem two_fiber_far_symmetric_variance_bound (k : ℕ) [NeZero k] (a b : I →
 /-- The matching factor supplied by the two-fiber symmetrized variance bound. -/
 noncomputable def fourPointVarianceFactor : ℝ := Real.sqrt ((3 * Real.sqrt 3) / (3 * Real.sqrt 3 - 1))
 
-/-- Every pair of four-point spectra has a scalar matching within the stated
+/-- Every pair of spectra of order at most four has a scalar matching within the stated
 variance factor of its distance at any positive amplification. -/
-theorem order_four_matching_le_symmetric_variance (k : ℕ) [NeZero k] (a b : Fin 4 → ℂ) :
-    ∃ σ : Equiv.Perm (Fin 4), ∀ i, ‖a i - b (σ i)‖ ≤ fourPointVarianceFactor *
+theorem matching_le_symmetric_variance_of_le_four {n : ℕ} [NeZero n] (hn : n ≤ 4)
+    (k : ℕ) [NeZero k] (a b : Fin n → ℂ) :
+    ∃ σ : Equiv.Perm (Fin n), ∀ i, ‖a i - b (σ i)‖ ≤ fourPointVarianceFactor *
       orbitDist (amplify k (diagonal a)) (amplify k (diagonal b)) := by
   let Q := 3 * Real.sqrt 3
   have q : 1 < Q := by
@@ -238,7 +239,7 @@ theorem order_four_matching_le_symmetric_variance (k : ℕ) [NeZero k] (a b : Fi
   have hC : 0 ≤ fourPointVarianceFactor := Real.sqrt_nonneg _
   have hC₂ : fourPointVarianceFactor ^ 2 = Q / (Q - 1) := Real.sq_sqrt (zero_le_one.trans hr)
   have hC₁ : 1 ≤ fourPointVarianceFactor := (sq_le_sq₀ zero_le_one hC).mp (by simpa [hC₂])
-  apply order_four_matching_of_two_fiber_bound k _ hC₁ _ a b
+  apply matching_of_two_fiber_bound_of_le_four hn k _ hC₁ _ a b
   intro a b s t w hst D hD far
   let g := orbitDist (amplify k (diagonal a)) (amplify k (diagonal b))
   obtain ⟨W, hW⟩ := exists_orbitDist_eq (amplify k (diagonal a)) (amplify k (diagonal b))
@@ -249,6 +250,13 @@ theorem order_four_matching_le_symmetric_variance (k : ℕ) [NeZero k] (a b : Fi
   rw [mul_pow, hC₂, div_mul_eq_mul_div]
   apply (le_div_iff₀ den).mpr
   linarith only [hbound]
+
+/-- Every pair of four-point spectra has a scalar matching within the stated
+variance factor of its distance at any positive amplification. -/
+theorem order_four_matching_le_symmetric_variance (k : ℕ) [NeZero k] (a b : Fin 4 → ℂ) :
+    ∃ σ : Equiv.Perm (Fin 4), ∀ i, ‖a i - b (σ i)‖ ≤ fourPointVarianceFactor *
+      orbitDist (amplify k (diagonal a)) (amplify k (diagonal b)) :=
+  matching_le_symmetric_variance_of_le_four (by decide) k a b
 
 /-- For normal matrices of order four the same constant bounds the one-copy
 orbit distance by every positive amplified orbit distance. -/

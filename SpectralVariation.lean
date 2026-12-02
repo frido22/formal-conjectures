@@ -231,12 +231,22 @@ theorem sharp_spectral_variation.variants.order_three_bounds :
   ⟨le_csSup ⟨_, sqrt_two_mem_upperBounds_spectralRatios_three⟩ krause_mem_spectralRatios,
     csSup_le ⟨_, krause_mem_spectralRatios⟩ sqrt_two_mem_upperBounds_spectralRatios_three⟩
 
+/-- Through dimension four the same two-fiber estimate controls the spectral variation constant. -/
+theorem spectral_variation_le_variance_factor {n : ℕ} [NeZero n] (hn : n ≤ 4) :
+    sSup (spectralRatios n) ≤ fourPointVarianceFactor :=
+  csSup_le ⟨1, one_mem_spectralRatios n⟩
+    (mem_upperBounds_of_matching (Real.sqrt_nonneg _) (matching_le_symmetric_variance_of_le_four hn 1))
+
+/-- Krause's lower bound and the two-fiber variance estimate bracket the order-three constant. -/
+theorem order_three_spectral_variation_bounds :
+    Real.sqrt (28 / 27) ≤ sSup (spectralRatios 3) ∧ sSup (spectralRatios 3) ≤ fourPointVarianceFactor :=
+  ⟨sharp_spectral_variation.variants.order_three_bounds.1, spectral_variation_le_variance_factor (by decide)⟩
+
 /-- The four-point matching bound strictly improves the coefficient in Tang's inequality (3)
 for matrices of order four. -/
 theorem order_four_spectral_variation_bounds :
     sSup (spectralRatios 4) ≤ fourPointVarianceFactor ∧ fourPointVarianceFactor < Real.sqrt 2 := by
-  refine ⟨csSup_le ⟨1, one_mem_spectralRatios 4⟩
-    (mem_upperBounds_of_matching (Real.sqrt_nonneg _) (order_four_matching_le_symmetric_variance 1)), ?_⟩
+  refine ⟨spectral_variation_le_variance_factor (by decide), ?_⟩
   have h : 1 ≤ Real.sqrt 3 := (Real.le_sqrt (by norm_num) (by norm_num)).mpr (by norm_num)
   apply (Real.sqrt_lt_sqrt_iff_of_pos (by norm_num : (0 : ℝ) < 2)).mpr
   exact (div_lt_iff₀ (by linarith : 0 < 3 * Real.sqrt 3 - 1)).mpr (by linarith)
