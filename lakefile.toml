@@ -1,0 +1,16 @@
+name = "spectral_variation_bounds"
+defaultTargets = ["SpectralVariation", "AmplificationProof"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures.git"
+rev = "b95b16ced8e2afdb809f0f4ce26f54d78ed680e5"
+
+[[lean_lib]]
+name = "AmplificationProof"
+
+[[lean_lib]]
+name = "SpectralVariation"
