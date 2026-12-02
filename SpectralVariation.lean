@@ -18,14 +18,15 @@ module
 public import FormalConjecturesUtil
 public import AmplificationProof.Krause
 public import AmplificationProof.Multiplicity
+public import AmplificationProof.OrderFourSymmetricVariance
 public import AmplificationProof.TwoSiteSchurDisks
 
 /-!
 # Optimal spectral matching for normal matrices
 
 Q. Tang, *A Truncated Singular-Value Bound for Spectral Variation of Normal Matrices*,
-[§§1–3](https://arxiv.org/html/2609.09177v2). The first two questions in §3 ask for the
-sharp perturbation constants in all dimensions and in dimension three.
+[§§1–3](https://arxiv.org/html/2609.09177v2). Section 3 asks for the sharp spectral variation
+constants. The estimates here concern dimensions three and four.
 -/
 
 @[expose] public section
@@ -201,9 +202,10 @@ private theorem exists_reindex_of_listsSpectrum {n : ℕ} {A : Matrix (Fin n) (F
   let e (z : ℂ) := Fintype.equivOfCardEq (hc z)
   exact ⟨Equiv.ofFiberEquiv e, (funext (Equiv.ofFiberEquiv_map e)).symm⟩
 
-/-- Every pair of normal matrices of order three has spectral ratio at most $\sqrt{2}$. -/
-theorem sqrt_two_mem_upperBounds_spectralRatios_three :
-    Real.sqrt 2 ∈ upperBounds (spectralRatios 3) := by
+private theorem mem_upperBounds_of_matching {n : ℕ} [NeZero n] {C : ℝ} (hC : 0 ≤ C)
+    (hmatch : ∀ a b : Fin n → ℂ, ∃ σ : Equiv.Perm (Fin n), ∀ i,
+      ‖a i - b (σ i)‖ ≤ C * orbitDist (amplify 1 (diagonal a)) (amplify 1 (diagonal b))) :
+    C ∈ upperBounds (spectralRatios n) := by
   rintro r ⟨A, B, a, b, hA, hB, hne, ha, hb, rfl⟩
   obtain ⟨x, P, hP⟩ := finite_normal_diagonalization A hA
   obtain ⟨y, Q, hQ⟩ := finite_normal_diagonalization B hB
@@ -214,8 +216,13 @@ theorem sqrt_two_mem_upperBounds_spectralRatios_three :
   have horbit : orbitDist (diagonal x) (diagonal y) ≤ ‖A - B‖ := by
     rw [← orbitDist_conj _ _ P Q, ← hP, ← hQ]
     simpa using orbitDist_le A B 1
-  exact (matchingDistance_le_iff.mpr (order_three_matching_le_sqrt_two_amplified 1 x y)).trans
-    (mul_le_mul_of_nonneg_left ((orbitDist_amplify_le 1 _ _).trans horbit) (Real.sqrt_nonneg _))
+  exact (matchingDistance_le_iff.mpr (hmatch x y)).trans
+    (mul_le_mul_of_nonneg_left ((orbitDist_amplify_le 1 _ _).trans horbit) hC)
+
+/-- Every pair of normal matrices of order three has spectral ratio at most $\sqrt{2}$. -/
+theorem sqrt_two_mem_upperBounds_spectralRatios_three :
+    Real.sqrt 2 ∈ upperBounds (spectralRatios 3) :=
+  mem_upperBounds_of_matching (Real.sqrt_nonneg _) (order_three_matching_le_sqrt_two_amplified 1)
 
 /-- Krause's example and Tang's Theorem 1.1 bound $c_3$ between $\sqrt{28/27}$ and $\sqrt{2}$. -/
 @[category research solved, AMS 15]
@@ -223,5 +230,15 @@ theorem sharp_spectral_variation.variants.order_three_bounds :
     Real.sqrt (28 / 27) ≤ sSup (spectralRatios 3) ∧ sSup (spectralRatios 3) ≤ Real.sqrt 2 :=
   ⟨le_csSup ⟨_, sqrt_two_mem_upperBounds_spectralRatios_three⟩ krause_mem_spectralRatios,
     csSup_le ⟨_, krause_mem_spectralRatios⟩ sqrt_two_mem_upperBounds_spectralRatios_three⟩
+
+/-- The four-point matching bound strictly improves the coefficient in Tang's inequality (3)
+for matrices of order four. -/
+theorem order_four_spectral_variation_bounds :
+    sSup (spectralRatios 4) ≤ fourPointVarianceFactor ∧ fourPointVarianceFactor < Real.sqrt 2 := by
+  refine ⟨csSup_le ⟨1, one_mem_spectralRatios 4⟩
+    (mem_upperBounds_of_matching (Real.sqrt_nonneg _) (order_four_matching_le_symmetric_variance 1)), ?_⟩
+  have h : 1 ≤ Real.sqrt 3 := (Real.le_sqrt (by norm_num) (by norm_num)).mpr (by norm_num)
+  apply (Real.sqrt_lt_sqrt_iff_of_pos (by norm_num : (0 : ℝ) < 2)).mpr
+  exact (div_lt_iff₀ (by linarith : 0 < 3 * Real.sqrt 3 - 1)).mpr (by linarith)
 
 end Arxiv.«2609.09177»
