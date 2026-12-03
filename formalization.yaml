@@ -1,0 +1,56 @@
+version: "v0.4"
+project:
+  name: Finite amplification for two spectra of at most three values
+  description: >-
+    Finite block repetition preserves the operator-norm distance between the
+    unitary orbits of two normal complex matrices when each spectrum has at
+    most three distinct values. Eigenvalue multiplicities are arbitrary.
+  authors: [Fridolin Haugg]
+  responsible_maintainers: [Fridolin Haugg]
+  license: Apache-2.0
+classification:
+  arxiv: [math.FA]
+  msc2020: [15A60, 15A18]
+sources:
+  - title: On Specht's theorem in UHF C*-algebras
+    authors: [Laurent W. Marcoux, Yuanhang Zhang]
+    id: https://doi.org/10.1016/j.jfa.2020.108778
+    type: paper
+    location: Question 5.4
+    relationship: background
+    note: Poses the finite-amplification question for general normal matrices.
+  - title: "SP-09 / SP-07: Exact orbit distance when one spectrum has two points"
+    authors: [Sidney Holden]
+    id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/ecc57b82bbcb33aa37dd403530669f74bdf2ec30/references/holden-spectral-2026-09-12/SP-09/proof.md#corollary-2
+    type: other
+    location: Corollary 2
+    relationship: background
+    note: Establishes equality when either matrix has at most two spectral values.
+  - title: Finite amplification for at most three spectral values
+    id: https://github.com/frido22/formal-conjectures/blob/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5/AmplificationProof.lean#L31-L39
+    type: other
+    relationship: adapts
+    note: Earlier public Lean proof of the selected theorem.
+related_formalizations:
+  - id: https://github.com/frido22/formal-conjectures/tree/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5
+    relationship: adapts
+    note: This package isolates and ports the proof of the three-value case.
+status:
+  scope: Two normal complex matrices of the same positive order, with at most three distinct eigenvalues each and any positive copy count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: UnitaryOrbitAmplification.unitary_orbit_amplification.variants.three_spectral_values
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: three-spectral-values.json
+fidelity:
+  divergences: The selected statement addresses the case of at most three eigenvalues on each side of the original question.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Developed and ported the proof under the maintainer's direction.
+review:
+  status: self-assessed
