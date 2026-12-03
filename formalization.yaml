@@ -1,0 +1,67 @@
+version: "v0.4"
+project:
+  name: A strict spectral matching gap under finite matrix amplification
+  description: >-
+    In every dimension at least three, two diagonal complex matrices with simple,
+    disjoint spectra have unitary-orbit distance 36 at every positive copy count,
+    while every matching of their eigenvalues has maximum error greater than 36.
+    The same pair works for all copy counts in its dimension.
+  authors: [Fridolin Haugg]
+  responsible_maintainers: [Fridolin Haugg]
+  license: Apache-2.0
+classification:
+  arxiv: [math.FA]
+  msc2020: [15A60, 15A18]
+sources:
+  - title: "SP-09: An Exact Three-Point Amplification Theorem"
+    authors: [Sidney Holden]
+    id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/eb7c9d64f91757a82fbe9167e80ab9c1b7f36c22/references/holden-sp-continuations-2026-09-14/SP-09/submitted/prior_round2/prior/manuscript/SP09_writeup.tex
+    type: other
+    relationship: adapts
+    location: The exact three-point theorem
+    note: The note certifies the seed pair at every copy count. The formal development adds separated spectral sites.
+  - title: Perturbation Bounds for Matrix Eigenvalues
+    authors: [Rajendra Bhatia]
+    id: https://doi.org/10.1137/1.9780898719079
+    type: book
+    relationship: background
+    note: Krause’s explicit three-dimensional example supplies the starting spectra.
+  - title: Spectral variation of normal matrices
+    authors: [John A. R. Holbrook]
+    id: https://doi.org/10.1016/0024-3795(92)90047-E
+    type: paper
+    relationship: background
+    note: Earlier three-dimensional example separating spectral matching and unitary-orbit distance.
+  - title: On Specht's theorem in UHF C*-algebras
+    authors: [Laurent W. Marcoux, Yuanhang Zhang]
+    id: https://doi.org/10.1016/j.jfa.2020.108778
+    type: paper
+    location: Question 5.4
+    relationship: background
+related_formalizations:
+  - id: https://github.com/frido22/formal-conjectures/tree/7ea730ba676ad249ce5ccb09a32d2955e988f738
+    relationship: adapts
+    note: This package ports the declarations needed for the all-order example to Lean 4.35.
+status:
+  scope: One family of examples with simple, disjoint spectra, one pair per dimension and arbitrary positive copy count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: UnitaryOrbitAmplification.exists_simple_disjoint_spectra_with_matching_gap
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    The seed theorem is rescaled to distance 36 and extended to all dimensions
+    at least three. The general amplification question and historical priority
+    for this extension are outside the claim.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Developed, extracted, and ported the Lean proof under the maintainer’s direction.
+review:
+  status: self-assessed
+  notes: Typechecked in Lean. The underlying general conjecture remains open.
