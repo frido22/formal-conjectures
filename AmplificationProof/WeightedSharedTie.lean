@@ -5,6 +5,7 @@ Licensed under the Apache License, Version 2.0.
 module
 
 public import AmplificationProof.RankOneInertia
+public import AmplificationProof.Overlap
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 public import AmplificationProof.SharedTieSpectra
 public import AmplificationProof.StrictGram

@@ -6,6 +6,7 @@ module
 
 public import AmplificationProof.IrreducibleFourBlocks
 public import AmplificationProof.IrreducibleFourPencils
+public import AmplificationProof.Overlap
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas

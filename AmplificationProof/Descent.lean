@@ -5,6 +5,7 @@ Licensed under the Apache License, Version 2.0.
 module
 
 public import AmplificationProof.Orbit
+public import AmplificationProof.SpectralCompression
 
 /-! # Finite certificates for a strict amplification gain -/
 
