@@ -13,7 +13,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
-      request_id: sp09gap00001
+      request_id: sp09gap00002
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"comparator_config_path":"simple-spectrum-matching-gap.json","authorization_relationship":"I am a responsible author or maintainer"}'

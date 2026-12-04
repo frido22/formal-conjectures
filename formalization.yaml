@@ -51,7 +51,7 @@ status:
     - declaration: UnitaryOrbitAmplification.exists_simple_disjoint_spectra_with_matching_gap
       file: Solution.lean
       sorry_count: 0
-      comparator_config: comparator.json
+      comparator_config: simple-spectrum-matching-gap.json
 fidelity:
   divergences: >-
     The seed theorem is rescaled to distance 36 and extended to all dimensions
