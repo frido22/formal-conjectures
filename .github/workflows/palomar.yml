@@ -11,9 +11,9 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
     with:
       repository: ${{ github.repository }}
-      commit: bf6a9ccc035cbd569c67b49bab78257cf2bd666a
+      commit: f8bce9b6f631580e11b24d8ace4da33a3f7afce5
       pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
-      request_id: sp09irr00002
+      request_id: sp09irr00003
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"comparator_config_path":"irreducible-four.json","authorization_relationship":"I am a responsible author or maintainer"}'
