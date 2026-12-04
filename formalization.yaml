@@ -1,0 +1,46 @@
+version: "v0.4"
+project:
+  name: An irreducible four-dimensional pair for finite unitary-orbit amplification
+  description: >-
+    Two simple-spectrum normal matrices of order four have orbit distance one
+    after every positive finite repetition. At every optimum, the rank of each
+    matrix in the joint commutant is divisible by four.
+  authors: [Fridolin Haugg]
+  responsible_maintainers: [Fridolin Haugg]
+  license: Apache-2.0
+classification:
+  arxiv: [math.FA]
+  msc2020: [15A60, 15A18]
+sources:
+  - title: On Specht's theorem in UHF C*-algebras
+    authors: [Laurent W. Marcoux, Yuanhang Zhang]
+    id: https://doi.org/10.1016/j.jfa.2020.108778
+    type: paper
+    location: Question 5.4
+    relationship: background
+    note: Poses the general finite-amplification question for normal matrices.
+  - title: "SP-09: Local Amplification Invariance and Quantitative Rigidity"
+    authors: [Sidney Holden]
+    id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/eb7c9d64f91757a82fbe9167e80ab9c1b7f36c22/references/holden-sp-continuations-2026-09-14/SP-09/submitted/prior_round2/new_results/manuscript/SP09_local_invariance.tex
+    type: other
+    relationship: background
+    note: Treats a neighborhood of spectra of a three-dimensional pair.
+status:
+  scope: One normal pair with four distinct eigenvalues on each side and every positive finite copy count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: UnitaryOrbitAmplification.unitary_orbit_amplification.variants.irreducible_four
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+fidelity:
+  divergences: This is an existential four-dimensional case of Question 5.4 with an additional conclusion about all optimizers.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Developed the construction and the Lean proof under the maintainer's direction.
+review:
+  status: self-assessed
