@@ -4,18 +4,11 @@ Licensed under the Apache License, Version 2.0.
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Mathlib.Analysis.CStarAlgebra.Hom
-public import Mathlib.Analysis.SpecialFunctions.Exponential
-public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
-public import Mathlib.Analysis.Normed.Module.HahnBanach
-public import Mathlib.Analysis.Normed.Group.Quotient
-public import Mathlib.Analysis.Matrix.Order
-public import Mathlib.Analysis.Normed.Module.RCLike.Extend
-public import Mathlib.Data.Matrix.ColumnRowPartitioned
-public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import AmplificationProof.RankOneInertia
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import AmplificationProof.SharedTieSpectra
 public import AmplificationProof.StrictGram
+public import AmplificationProof.ClusterIsolation
 
 /-! # A shared tight row with unequal spectral multiplicities -/
 

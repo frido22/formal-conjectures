@@ -6,7 +6,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
-public import Mathlib.Algebra.Order.Group.Multiset
+public import AmplificationProof.Separation
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import AmplificationProof.WeightedSharedTie

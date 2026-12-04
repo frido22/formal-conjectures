@@ -4,9 +4,7 @@ Licensed under the Apache License, Version 2.0.
 -/
 module
 
-public import AmplificationProof.Descent
-public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Mathlib.Analysis.CStarAlgebra.Hom
+public import AmplificationProof.Pencil
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.Normed.Module.HahnBanach
