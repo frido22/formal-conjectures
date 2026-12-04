@@ -12,6 +12,11 @@ classification:
   arxiv: [math.FA]
   msc2020: [15A60, 15A18]
 sources:
+  - title: An irreducible four-dimensional pair for finite unitary-orbit amplification
+    authors: [Fridolin Haugg]
+    id: https://github.com/frido22/formal-conjectures/blob/8839468a8799b7da951409a944ee8a5722851432/Solution.lean
+    type: original-proof
+    relationship: other
   - title: On Specht's theorem in UHF C*-algebras
     authors: [Laurent W. Marcoux, Yuanhang Zhang]
     id: https://doi.org/10.1016/j.jfa.2020.108778
