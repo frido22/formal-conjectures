@@ -18,6 +18,6 @@ lake --wfail build Solution
 lake env leanchecker AmplificationProof Solution
 ```
 
-The statement and solution use the operator norm and unrestricted unitaries on all $4k$ coordinates. Lean reports only `propext`, `Classical.choice` and `Quot.sound` for the main theorem, the optimizer classification and the matching gap. [Statement](Challenge.lean) · [Comparator configuration](comparator.json)
+The statement and solution use the operator norm and unrestricted unitaries on all $4k$ coordinates. Lean reports only `propext`, `Classical.choice` and `Quot.sound` for the main theorem, the optimizer classification and the matching gap. [Statement](Challenge.lean) · [Comparator configuration](irreducible-four.json)
 
 Fridolin Haugg directed the project. OpenAI Codex developed the construction and formal proof.

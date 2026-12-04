@@ -39,7 +39,7 @@ status:
     - declaration: UnitaryOrbitAmplification.unitary_orbit_amplification.variants.irreducible_four
       file: Solution.lean
       sorry_count: 0
-      comparator_config: comparator.json
+      comparator_config: irreducible-four.json
 fidelity:
   divergences: This is an existential four-dimensional case of Question 5.4 with an additional conclusion about all optimizers.
 automation:
