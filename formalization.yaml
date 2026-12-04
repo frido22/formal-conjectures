@@ -55,15 +55,15 @@ status:
     - declaration: UnitaryOrbitAmplification.unitary_orbit_amplification.variants.two_spectral_values
       file: Solution.lean
       sorry_count: 0
-      comparator_config: comparator.json
+      comparator_config: spectral-cases.json
     - declaration: UnitaryOrbitAmplification.unitary_orbit_amplification.variants.concentric_circles
       file: Solution.lean
       sorry_count: 0
-      comparator_config: comparator.json
+      comparator_config: spectral-cases.json
     - declaration: UnitaryOrbitAmplification.unitary_orbit_amplification.variants.perpendicular_lines
       file: Solution.lean
       sorry_count: 0
-      comparator_config: comparator.json
+      comparator_config: spectral-cases.json
 fidelity:
   divergences: >-
     The circle and line equalities are amplification corollaries of the cited
